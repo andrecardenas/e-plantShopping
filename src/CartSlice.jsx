@@ -6,14 +6,28 @@ export const CartSlice = createSlice({
     items: [], // Initialize items as an empty array
   },
   reducers: {
+    // Add a plant to the cart. If it is already there, increase its quantity.
     addItem: (state, action) => {
-    
+      const { name, image, cost } = action.payload;
+      const existingItem = state.items.find(item => item.name === name);
+      if (existingItem) {
+        existingItem.quantity++;
+      } else {
+        state.items.push({ name, image, cost, quantity: 1 });
+      }
     },
+    // Remove a plant type from the cart entirely, identified by its name.
     removeItem: (state, action) => {
+      const name = typeof action.payload === 'string' ? action.payload : action.payload.name;
+      state.items = state.items.filter(item => item.name !== name);
     },
+    // Set the quantity of a plant in the cart to a new amount.
     updateQuantity: (state, action) => {
-
-    
+      const { name, quantity } = action.payload;
+      const itemToUpdate = state.items.find(item => item.name === name);
+      if (itemToUpdate) {
+        itemToUpdate.quantity = quantity;
+      }
     },
   },
 });
